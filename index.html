@@ -1051,6 +1051,14 @@
       font-weight: 800;
     }
 
+    .reluctant-button {
+      margin-left: 8px;
+      color: var(--rose-deep);
+      border: 1px solid rgba(189,67,89,.22);
+      background: rgba(255,255,255,.82);
+      box-shadow: 0 10px 24px rgba(116,62,70,.12);
+    }
+
     .accepted {
       display: none;
       margin-top: 25px;
@@ -1242,6 +1250,11 @@
         border-radius: 30px;
       }
       .final h2 { font-size: clamp(2.25rem, 12vw, 3.25rem); }
+      .reluctant-button {
+        display: block;
+        width: 100%;
+        margin: 10px 0 0;
+      }
       .intro { padding: 18px; }
       .intro-card { width: min(390px, 100%); }
       .intro-title { font-size: clamp(1.9rem, 9vw, 2.6rem); }
@@ -1395,6 +1408,7 @@
         <h2>Tối gọi mẹ xong<br>thì qua đây rồi mình trải lòng</h2>
         <p class="final-copy">anh 11 rưỡi mới dạy xong</p>
         <button class="date-button" id="dateButton" type="button">Em đồng ý ♡</button>
+        <button class="date-button reluctant-button" id="reluctantButton" type="button">Em miễn cưỡng đồng ý thôi</button>
         <div class="accepted" id="accepted" aria-live="polite">Em sẽ qua sớm ✨, chờ em nhé</div>
       </div>
     </section>
@@ -1419,6 +1433,7 @@
     const jarButton = document.getElementById("jarButton");
     const notePopover = document.getElementById("notePopover");
     const dateButton = document.getElementById("dateButton");
+    const reluctantButton = document.getElementById("reluctantButton");
     const accepted = document.getElementById("accepted");
     const progress = document.getElementById("progress");
     const cursorGlow = document.getElementById("cursorGlow");
@@ -1567,6 +1582,19 @@
     dateButton.addEventListener("click", (event) => {
       accepted.classList.add("show");
       dateButton.textContent = "Hẹn hò đã chốt ✓";
+      dateButton.disabled = true;
+      reluctantButton.disabled = true;
+      playNotes([523.25, 659.25, 783.99, 1046.5, 1318.51], .09);
+      const rect = event.currentTarget.getBoundingClientRect();
+      burst(rect.left + rect.width / 2, rect.top + rect.height / 2, 48);
+      setTimeout(() => burst(innerWidth * .28, innerHeight * .48, 22), 180);
+      setTimeout(() => burst(innerWidth * .72, innerHeight * .42, 22), 330);
+    });
+
+    reluctantButton.addEventListener("click", (event) => {
+      accepted.classList.add("show");
+      reluctantButton.textContent = "Miễn cưỡng đã chốt ✓";
+      reluctantButton.disabled = true;
       dateButton.disabled = true;
       playNotes([523.25, 659.25, 783.99, 1046.5, 1318.51], .09);
       const rect = event.currentTarget.getBoundingClientRect();
